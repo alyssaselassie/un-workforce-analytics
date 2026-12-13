@@ -299,7 +299,7 @@
     }
     if (state.source === 'demo') {
       const extra = rel ? rel.extra || 0 : 0;
-      const survey = cfg.surveyUrl ? `${String(cfg.surveyUrl).replace(/\/?$/, '/')}survey.html?demo=1` : '';
+      const survey = cfg.surveyUrl ? String(cfg.surveyUrl) : '';
       el.className = 'ad-notice is-demo';
       el.innerHTML = `<p><strong>Demonstration data:</strong> fictional responses from one team, not real results.${extra ? ` Includes ${extra} ${extra === 1 ? 'answer' : 'answers'} you gave in the demonstration survey in this browser.` : ''}</p>
         <p class="ad-notice-actions">${survey ? `<a href="${esc(survey)}" target="_blank" rel="noopener">Take the demonstration survey</a>` : ''}${extra ? '<button type="button" class="ad-link" id="clear-demo">Remove my demonstration answers</button>' : ''}</p>`;
